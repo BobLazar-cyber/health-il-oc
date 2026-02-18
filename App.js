@@ -1,8 +1,9 @@
 import React from 'react';
 import { StyleSheet, Text, View, ScrollView, SafeAreaView, TouchableOpacity, Dimensions, I18nManager } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import { Activity, Flame, Heart, Moon, Trophy, ChevronLeft } from 'lucide-react-native';
+import { Activity, Flame, Heart, Moon, Trophy } from 'lucide-react-native';
 
+// Force RTL for Hebrew
 I18nManager.forceRTL(true);
 
 const { width } = Dimensions.get('window');
@@ -25,7 +26,7 @@ export default function App() {
     <SafeAreaView style={styles.container}>
       <StatusBar style="light" />
       
-      {/* Header */}
+      {/* Header section with greeting and profile */}
       <View style={styles.header}>
         <View>
           <Text style={styles.greeting}>שלום, גיא 👋</Text>
@@ -37,7 +38,7 @@ export default function App() {
       </View>
 
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        {/* Main Rings Section */}
+        {/* Daily progress rings */}
         <View style={styles.ringsContainer}>
           <View style={styles.mainRing}>
             <Text style={styles.ringPercentage}>82%</Text>
@@ -59,6 +60,7 @@ export default function App() {
 
         <Text style={styles.sectionTitle}>מדדים מרכזיים</Text>
         
+        {/* Main health metrics grid */}
         <View style={styles.statsGrid}>
           <StatCard 
             label="דופק" 
@@ -74,7 +76,7 @@ export default function App() {
             color="#3366FF" 
             subtitle="+12% מאתמול"
           />
-        </ScrollView>
+        </View>
 
         <TouchableOpacity style={styles.workoutBtn}>
           <Text style={styles.workoutBtnText}>התחל אימון חדש</Text>
@@ -82,7 +84,7 @@ export default function App() {
         </TouchableOpacity>
       </ScrollView>
 
-      {/* Nav */}
+      {/* Tab bar navigation */}
       <View style={styles.nav}>
         <TouchableOpacity style={styles.navItem}>
           <Activity color="#00FFCC" size={24} />
